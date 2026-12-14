@@ -14,6 +14,16 @@
  * }
  */
 
+
+
+/// logic 
+/*
+- Level 1 → Left to Right
+- Level 2 → Right to Left
+- Level 3 → Left to Right
+- Level 4 → Right to Left
+*/
+
 class Solution {
     public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
         List<List<Integer>> ans = new ArrayList<>();
@@ -23,20 +33,31 @@ class Solution {
         q.add(root);
         boolean leftToRight = true;
         while(!q.isEmpty()) {
-            List<Integer> list = new ArrayList<>();
+            List<Integer> level = new ArrayList<>();
             int size = q.size();
             for(int i = 0; i < size; i++) {
                 TreeNode node = q.poll();
-                list.add(node.val);
+                //level.add(node.val);
+
+                if(leftToRight){
+                    level.add(node.val); //add at end as usual 
+                }
+                else{
+                    level.add(0, node.val); //adds in beginning
+                }
+
                 if(node.left != null)
                     q.add(node.left);
                 if(node.right != null)
                     q.add(node.right);
             }
             
-            if(!leftToRight)
-                Collections.reverse(list);
-            ans.add(list);
+            // if(!leftToRight){
+            //     Collections.reverse(level);
+            //  }
+
+
+            ans.add(level);
             
             leftToRight = !leftToRight;
         }
